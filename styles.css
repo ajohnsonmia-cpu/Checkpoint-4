@@ -1,0 +1,2215 @@
+/* ------------------------------
+   Reset and global styles
+------------------------------ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+
+  overflow-x: hidden;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #a9b8ff;
+  outline-offset: 4px;
+}
+
+section {
+  padding: 110px 6%;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+
+  color: #a8a8a8;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  margin-bottom: 18px;
+
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.section-description {
+  max-width: 680px;
+
+  color: #bdbdbd;
+
+  font-size: 1.05rem;
+}
+
+
+/* ------------------------------
+   Header and navigation
+------------------------------ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 30px;
+
+  padding: 18px 6%;
+
+  background-color: rgba(5, 5, 5, 0.94);
+  border-bottom: 1px solid #282828;
+
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.main-nav a {
+  position: relative;
+
+  color: #bcbcbc;
+
+  font-size: 0.95rem;
+
+  transition: color 0.2s ease;
+}
+
+.main-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+
+  height: 1px;
+
+  background-color: #ffffff;
+
+  content: "";
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: #ffffff;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.theme-button,
+.menu-button {
+  padding: 10px 16px;
+
+  background-color: transparent;
+
+  border: 1px solid #505050;
+  border-radius: 100px;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-button:hover,
+.theme-button:focus-visible,
+.menu-button:hover,
+.menu-button:focus-visible {
+  background-color: #ffffff;
+  color: #050505;
+  border-color: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+.menu-button {
+  display: none;
+}
+
+
+/* ------------------------------
+   Hero section
+------------------------------ */
+
+.hero {
+  position: relative;
+
+  min-height: calc(100vh - 80px);
+
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 60px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 80% 45%,
+      rgba(135, 118, 255, 0.1),
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      #050505,
+      #0d0d0d
+    );
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.85) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.45) 1px,
+      transparent 1px
+    );
+
+  background-position:
+    0 0,
+    35px 45px;
+
+  background-size:
+    90px 90px,
+    140px 140px;
+
+  content: "";
+
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text h1 {
+  max-width: 720px;
+  margin-bottom: 28px;
+
+  font-size: clamp(3rem, 6vw, 6.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.hero-text h1 span {
+  display: block;
+
+  color: #8f8f8f;
+}
+
+.hero-description {
+  max-width: 600px;
+  margin-bottom: 34px;
+
+  color: #c4c4c4;
+
+  font-size: 1.08rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 155px;
+  padding: 14px 23px;
+
+  border: 1px solid #ffffff;
+  border-radius: 100px;
+
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.primary-button {
+  background-color: #ffffff;
+  color: #050505;
+}
+
+.secondary-button {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible,
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 30px rgba(255, 255, 255, 0.13);
+}
+
+.primary-button:hover {
+  background-color: #d9d9d9;
+}
+
+.secondary-button:hover {
+  background-color: #ffffff;
+  color: #050505;
+}
+
+
+/* ------------------------------
+   Interactive hero galaxy
+------------------------------ */
+
+.hero-galaxy {
+  position: relative;
+  z-index: 2;
+
+  width: min(470px, 72vw);
+  aspect-ratio: 1;
+
+  justify-self: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #ffffff 0%,
+      #fff4cb 3%,
+      #bac5ff 8%,
+      transparent 18%
+    ),
+    repeating-conic-gradient(
+      from 20deg,
+      rgba(255, 255, 255, 0.9) 0deg 4deg,
+      rgba(117, 139, 255, 0.45) 8deg 15deg,
+      transparent 20deg 34deg
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(184, 198, 255, 0.9),
+      rgba(108, 80, 190, 0.55) 30%,
+      rgba(35, 20, 90, 0.25) 52%,
+      transparent 72%
+    );
+
+  box-shadow:
+    0 0 45px rgba(255, 255, 255, 0.18),
+    0 0 100px rgba(116, 104, 255, 0.2);
+
+  transform:
+    perspective(700px)
+    rotateX(0deg)
+    rotateY(0deg)
+    rotateZ(-18deg);
+
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.3s ease;
+
+  animation:
+    galaxy-float 6s ease-in-out infinite;
+
+  will-change: transform;
+}
+
+.hero-galaxy::before,
+.hero-galaxy::after {
+  position: absolute;
+
+  border-radius: 50%;
+
+  content: "";
+  pointer-events: none;
+}
+
+.hero-galaxy::before {
+  inset: 14%;
+
+  background:
+    repeating-conic-gradient(
+      from 180deg,
+      transparent 0deg 18deg,
+      rgba(255, 255, 255, 0.55) 22deg 27deg,
+      transparent 32deg 48deg
+    );
+
+  filter: blur(4px);
+}
+
+.hero-galaxy::after {
+  inset: 34%;
+
+  background-color: #ffffff;
+
+  box-shadow:
+    0 0 18px #ffffff,
+    0 0 45px #b9c4ff,
+    0 0 80px rgba(142, 107, 255, 0.9);
+}
+
+.hero-galaxy:hover {
+  box-shadow:
+    0 0 60px rgba(255, 255, 255, 0.28),
+    0 0 145px rgba(116, 104, 255, 0.35);
+}
+
+@keyframes galaxy-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -16px;
+  }
+}
+
+
+/* ------------------------------
+   Planet section
+------------------------------ */
+
+.planet-section {
+  background-color: #0d0d0d;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 38px;
+}
+
+.filter-button {
+  padding: 11px 18px;
+
+  background-color: transparent;
+  color: #d2d2d2;
+
+  border: 1px solid #444444;
+  border-radius: 100px;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.filter-button:hover,
+.filter-button:focus-visible {
+  border-color: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+.filter-button.active {
+  background-color: #ffffff;
+  color: #050505;
+  border-color: #ffffff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 470px;
+  padding: 28px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #1a1a1a,
+      #111111
+    );
+
+  border: 1px solid #2e2e2e;
+  border-radius: 20px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  border-color: #747474;
+
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.card.hidden {
+  display: none;
+}
+
+.planet-number {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+
+  color: #777777;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.planet-summary {
+  margin-bottom: 24px;
+
+  color: #bdbdbd;
+
+  font-size: 0.96rem;
+}
+
+.planet-button {
+  width: 100%;
+
+  margin-top: auto;
+  padding: 12px 18px;
+
+  background-color: #ffffff;
+  color: #050505;
+
+  border: 1px solid #ffffff;
+  border-radius: 100px;
+
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.planet-button:hover,
+.planet-button:focus-visible {
+  background-color: transparent;
+  color: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 25px rgba(255, 255, 255, 0.08);
+}
+
+
+/* ------------------------------
+   Planet circles
+------------------------------ */
+
+.circle {
+  width: 145px;
+  aspect-ratio: 1;
+
+  margin: 26px auto 28px;
+
+  border-radius: 50%;
+
+  box-shadow:
+    inset -18px -15px 25px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.35s ease;
+}
+
+.card:hover .circle {
+  transform:
+    scale(1.06)
+    rotate(3deg);
+}
+
+.mercury {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      #eeeeee,
+      #949494 36%,
+      #505050 72%
+    );
+}
+
+.venus {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      #f6daa7,
+      #c58a50 42%,
+      #6f4026 78%
+    );
+}
+
+.earth {
+  background:
+    radial-gradient(
+      circle at 32% 27%,
+      #c8f1ff,
+      #4b96cb 34%,
+      #205f94 60%,
+      #14334e 82%
+    );
+}
+
+.mars {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      #efae82,
+      #bc5a3d 42%,
+      #67271d 78%
+    );
+}
+
+.jupiter {
+  background:
+    linear-gradient(
+      to bottom,
+      #caa879 0%,
+      #ead0a7 14%,
+      #8c5f42 27%,
+      #d7ad79 41%,
+      #f0d0a0 55%,
+      #9d6444 69%,
+      #d7ad79 84%,
+      #704531 100%
+    );
+}
+
+.saturn {
+  position: relative;
+
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      #efe0b9,
+      #c6a96a 45%,
+      #756044 80%
+    );
+}
+
+.saturn::after {
+  position: absolute;
+  top: 44%;
+  left: -18%;
+
+  width: 136%;
+  height: 22%;
+
+  border:
+    8px solid rgba(218, 202, 164, 0.75);
+
+  border-radius: 50%;
+
+  content: "";
+
+  transform: rotate(-16deg);
+}
+
+.uranus {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      #d3fbff,
+      #7fd4da 44%,
+      #3e8693 80%
+    );
+}
+
+.neptune {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      #9ab6ff,
+      #3f67c7 42%,
+      #1d2f75 80%
+    );
+}
+
+.filter-message {
+  min-height: 28px;
+  margin-top: 24px;
+
+  color: #bdbdbd;
+
+  font-size: 0.95rem;
+}
+
+
+/* ------------------------------
+   Interactive planet comparison
+------------------------------ */
+
+.comparison-section {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(68, 107, 255, 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 70%,
+      rgba(181, 95, 255, 0.12),
+      transparent 32%
+    ),
+    #07070a;
+}
+
+.comparison-section::before {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    );
+
+  background-size: 75px 75px;
+
+  content: "";
+
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.comparison-heading,
+.comparison-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.comparison-panel {
+  padding: 34px;
+
+  background-color:
+    rgba(18, 18, 24, 0.88);
+
+  border: 1px solid #343442;
+  border-radius: 26px;
+
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.38);
+
+  backdrop-filter: blur(16px);
+}
+
+
+/* Comparison controls */
+
+.comparison-controls {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: end;
+  gap: 18px;
+}
+
+.planet-picker {
+  display: grid;
+  gap: 9px;
+}
+
+.planet-picker span {
+  color: #a9a9b4;
+
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.planet-picker select {
+  width: 100%;
+  min-height: 52px;
+
+  padding: 0 42px 0 16px;
+
+  background-color: #1c1c24;
+  color: #ffffff;
+
+  border: 1px solid #4a4a59;
+  border-radius: 12px;
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.planet-picker select:hover {
+  border-color: #a9b8ff;
+}
+
+.versus-badge {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  margin-bottom: 4px;
+
+  background-color: #ffffff;
+  color: #07070a;
+
+  border-radius: 50%;
+
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.compare-button {
+  min-height: 52px;
+
+  padding: 0 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #aebcff
+    );
+
+  color: #08080b;
+
+  border: 0;
+  border-radius: 100px;
+
+  font-weight: 800;
+  white-space: nowrap;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.compare-button:hover,
+.compare-button:focus-visible {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 32px rgba(149, 168, 255, 0.3);
+}
+
+
+/* Comparison feedback */
+
+.comparison-message {
+  min-height: 28px;
+
+  margin: 20px 0 4px;
+
+  color: #c6c9dd;
+
+  font-weight: 700;
+  text-align: center;
+}
+
+
+/* Comparison results */
+
+.comparison-results {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    90px
+    minmax(0, 1fr);
+
+  align-items: stretch;
+  gap: 24px;
+
+  margin-top: 24px;
+}
+
+.comparison-card {
+  position: relative;
+
+  min-width: 0;
+  padding: 30px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  border: 1px solid #3b3b48;
+  border-radius: 20px;
+
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.comparison-card:hover {
+  border-color: #6d7292;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.comparison-card.refreshing {
+  opacity: 0;
+
+  transform: translateY(14px);
+}
+
+
+/* Comparison planet illustrations */
+
+.comparison-planet {
+  width: 125px;
+  aspect-ratio: 1;
+
+  margin-bottom: 25px;
+
+  border-radius: 50%;
+
+  box-shadow:
+    inset -18px -15px 25px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(255, 255, 255, 0.13);
+
+  animation:
+    comparison-float 5s ease-in-out infinite;
+}
+
+.comparison-card:nth-child(3)
+.comparison-planet {
+  animation-delay: -2.5s;
+}
+
+@keyframes comparison-float {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translateY(-8px)
+      rotate(3deg);
+  }
+}
+
+
+/* Comparison planet information */
+
+.comparison-type {
+  margin-bottom: 7px;
+
+  color: #9fa6c9;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.comparison-card h3 {
+  margin-bottom: 22px;
+
+  font-size:
+    clamp(2rem, 4vw, 3.4rem);
+
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.comparison-stat-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.comparison-stat {
+  padding: 14px;
+
+  background-color:
+    rgba(0, 0, 0, 0.24);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.11);
+
+  border-radius: 11px;
+}
+
+.comparison-stat span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #8f91a1;
+
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.comparison-stat strong {
+  font-size: 0.94rem;
+}
+
+.comparison-fact {
+  margin-top: 18px;
+  padding-top: 18px;
+
+  color: #c7c7d0;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* Center divider */
+
+.comparison-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.comparison-center span {
+  color: #858596;
+
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  writing-mode: vertical-rl;
+}
+
+.orbit-line {
+  width: 1px;
+  height: 100px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #7e8fff,
+      transparent
+    );
+}
+
+
+/* ------------------------------
+   Quiz section
+------------------------------ */
+
+.quiz-section {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.06),
+      transparent 30%
+    ),
+    #050505;
+}
+
+.quiz-container {
+  width: min(760px, 100%);
+
+  padding: 42px;
+
+  background-color: #131313;
+
+  border: 1px solid #333333;
+  border-radius: 24px;
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.4);
+}
+
+.quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-bottom: 14px;
+
+  color: #bdbdbd;
+
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+
+  margin-bottom: 34px;
+
+  overflow: hidden;
+
+  background-color: #2a2a2a;
+
+  border-radius: 100px;
+}
+
+.progress-fill {
+  width: 20%;
+  height: 100%;
+
+  background-color: #ffffff;
+
+  border-radius: inherit;
+
+  transition:
+    width 0.3s ease;
+}
+
+#quizQuestion {
+  margin-bottom: 28px;
+
+  font-size:
+    clamp(1.5rem, 3vw, 2.4rem);
+
+  line-height: 1.15;
+}
+
+.answer-buttons {
+  display: grid;
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 14px;
+}
+
+.answer-button {
+  min-height: 58px;
+
+  padding: 14px 18px;
+
+  background-color: transparent;
+  color: #ffffff;
+
+  border: 1px solid #464646;
+  border-radius: 12px;
+
+  text-align: left;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.answer-button:hover,
+.answer-button:focus-visible {
+  background-color: #222222;
+  border-color: #777777;
+
+  transform: translateY(-2px);
+}
+
+.answer-button.correct-answer {
+  background-color: #ffffff;
+  color: #050505;
+  border-color: #ffffff;
+}
+
+.answer-button.incorrect-answer {
+  background-color: #292929;
+  border-color: #777777;
+}
+
+.answer-button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.quiz-feedback {
+  min-height: 30px;
+
+  margin-top: 24px;
+
+  color: #d7d7d7;
+
+  font-weight: 700;
+}
+
+.next-button,
+.restart-button {
+  margin-top: 20px;
+
+  padding: 12px 21px;
+
+  background-color: #ffffff;
+  color: #050505;
+
+  border: 1px solid #ffffff;
+  border-radius: 100px;
+
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.next-button:hover,
+.restart-button:hover,
+.next-button:focus-visible,
+.restart-button:focus-visible {
+  background-color: transparent;
+  color: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+
+/* ------------------------------
+   About section
+------------------------------ */
+
+.about-section {
+  background-color: #ffffff;
+  color: #050505;
+}
+
+.about-section .eyebrow {
+  color: #5e5e5e;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+
+  align-items: start;
+}
+
+.about-content p:last-child {
+  max-width: 640px;
+
+  color: #3f3f3f;
+
+  font-size: 1.12rem;
+}
+
+
+/* ------------------------------
+   Footer
+------------------------------ */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 30px 6%;
+
+  color: #9c9c9c;
+
+  border-top: 1px solid #292929;
+}
+
+footer a {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ------------------------------
+   Planet modal
+------------------------------ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 22px;
+
+  background-color:
+    rgba(0, 0, 0, 0.86);
+
+  opacity: 0;
+  visibility: hidden;
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  --planet-light: #eeeeee;
+  --planet-dark: #3d3d3d;
+  --planet-glow:
+    rgba(255, 255, 255, 0.2);
+
+  position: relative;
+
+  width: min(650px, 100%);
+  max-height: 88vh;
+
+  padding: 45px;
+
+  overflow-y: auto;
+
+  background:
+    radial-gradient(
+      circle at 92% 5%,
+      var(--planet-light),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      var(--planet-dark),
+      #111111 72%
+    );
+
+  border:
+    1px solid var(--planet-light);
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.6),
+    0 0 55px var(--planet-glow);
+
+  transform:
+    translateY(30px)
+    scale(0.97);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.modal.open .modal-content {
+  transform:
+    translateY(0)
+    scale(1);
+}
+
+
+/* Mercury popup */
+
+.modal[data-planet="mercury"]
+.modal-content {
+  --planet-light: #bcbcbc;
+  --planet-dark: #424242;
+  --planet-glow:
+    rgba(188, 188, 188, 0.28);
+}
+
+
+/* Venus popup */
+
+.modal[data-planet="venus"]
+.modal-content {
+  --planet-light: #efc482;
+  --planet-dark: #6d3f24;
+  --planet-glow:
+    rgba(239, 196, 130, 0.28);
+}
+
+
+/* Earth popup */
+
+.modal[data-planet="earth"]
+.modal-content {
+  --planet-light: #69b9eb;
+  --planet-dark: #123d68;
+  --planet-glow:
+    rgba(105, 185, 235, 0.3);
+}
+
+
+/* Mars popup */
+
+.modal[data-planet="mars"]
+.modal-content {
+  --planet-light: #df825d;
+  --planet-dark: #65271c;
+  --planet-glow:
+    rgba(223, 130, 93, 0.3);
+}
+
+
+/* Jupiter popup */
+
+.modal[data-planet="jupiter"]
+.modal-content {
+  --planet-light: #d6b17d;
+  --planet-dark: #68462f;
+  --planet-glow:
+    rgba(214, 177, 125, 0.3);
+}
+
+
+/* Saturn popup */
+
+.modal[data-planet="saturn"]
+.modal-content {
+  --planet-light: #e5d19d;
+  --planet-dark: #6d5a38;
+  --planet-glow:
+    rgba(229, 209, 157, 0.3);
+}
+
+
+/* Uranus popup */
+
+.modal[data-planet="uranus"]
+.modal-content {
+  --planet-light: #87dce1;
+  --planet-dark: #275d68;
+  --planet-glow:
+    rgba(135, 220, 225, 0.3);
+}
+
+
+/* Neptune popup */
+
+.modal[data-planet="neptune"]
+.modal-content {
+  --planet-light: #668bef;
+  --planet-dark: #172d72;
+  --planet-glow:
+    rgba(102, 139, 239, 0.32);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 19px;
+
+  width: 40px;
+  height: 40px;
+
+  background-color:
+    rgba(0, 0, 0, 0.22);
+
+  color: #ffffff;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.6);
+
+  border-radius: 50%;
+
+  font-size: 1.8rem;
+  line-height: 1;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.modal-close:hover,
+.modal-close:focus-visible {
+  background-color: #ffffff;
+  color: #050505;
+}
+
+.modal-category {
+  margin-bottom: 8px;
+
+  color:
+    rgba(255, 255, 255, 0.75);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.modal-content h2 {
+  margin-bottom: 18px;
+
+  color: #ffffff;
+
+  font-size:
+    clamp(2.2rem, 5vw, 4rem);
+
+  line-height: 1;
+}
+
+#planetInfo {
+  margin-bottom: 30px;
+
+  color:
+    rgba(255, 255, 255, 0.86);
+
+  font-size: 1rem;
+}
+
+.planet-statistics {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+.stat {
+  padding: 18px;
+
+  background-color:
+    rgba(0, 0, 0, 0.28);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 12px;
+
+  backdrop-filter: blur(8px);
+}
+
+.stat span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color:
+    rgba(255, 255, 255, 0.67);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stat strong {
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+
+/* ------------------------------
+   Light mode
+------------------------------ */
+
+body.light-mode {
+  background-color: #f4f4f1;
+  color: #111111;
+}
+
+body.light-mode .site-header {
+  background-color:
+    rgba(244, 244, 241, 0.95);
+
+  border-color: #d0d0d0;
+}
+
+body.light-mode .main-nav a {
+  color: #4a4a4a;
+}
+
+body.light-mode .main-nav a:hover,
+body.light-mode
+.main-nav a:focus-visible {
+  color: #111111;
+}
+
+body.light-mode .main-nav a::after {
+  background-color: #111111;
+}
+
+body.light-mode .theme-button,
+body.light-mode .menu-button {
+  color: #111111;
+  border-color: #8c8c8c;
+}
+
+body.light-mode .hero {
+  background:
+    radial-gradient(
+      circle at 80% 45%,
+      rgba(100, 75, 220, 0.1),
+      transparent 34%
+    ),
+    #f4f4f1;
+}
+
+body.light-mode .hero::before {
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.4) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.2) 1px,
+      transparent 1px
+    );
+}
+
+body.light-mode .hero-text h1 span,
+body.light-mode .hero-description,
+body.light-mode .section-description {
+  color: #595959;
+}
+
+body.light-mode .eyebrow {
+  color: #5c5c5c;
+}
+
+body.light-mode .secondary-button {
+  color: #111111;
+  border-color: #111111;
+}
+
+body.light-mode
+.secondary-button:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+body.light-mode .planet-section,
+body.light-mode .quiz-section {
+  background: #e9e9e5;
+}
+
+
+/* Comparison light mode */
+
+body.light-mode .comparison-section {
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(68, 107, 255, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 70%,
+      rgba(181, 95, 255, 0.08),
+      transparent 32%
+    ),
+    #f3f3f8;
+}
+
+body.light-mode
+.comparison-section::before {
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.25) 1px,
+      transparent 1px
+    );
+}
+
+body.light-mode .comparison-panel {
+  background-color:
+    rgba(255, 255, 255, 0.9);
+
+  color: #111111;
+  border-color: #c9c9d5;
+}
+
+body.light-mode .comparison-card {
+  background:
+    linear-gradient(
+      150deg,
+      #ffffff,
+      #eeeef5
+    );
+
+  color: #111111;
+  border-color: #c9c9d5;
+}
+
+body.light-mode .planet-picker span,
+body.light-mode .comparison-type,
+body.light-mode .comparison-center span {
+  color: #575b72;
+}
+
+body.light-mode .planet-picker select {
+  background-color: #ffffff;
+  color: #111111;
+
+  border-color: #8c8c99;
+}
+
+body.light-mode .comparison-stat {
+  background-color: #ececf3;
+  border-color: #d0d0da;
+}
+
+body.light-mode .comparison-stat span,
+body.light-mode .comparison-fact,
+body.light-mode .comparison-message {
+  color: #505261;
+}
+
+
+/* Remaining light-mode elements */
+
+body.light-mode .card,
+body.light-mode .quiz-container {
+  background: #ffffff;
+  color: #111111;
+  border-color: #cdcdcd;
+}
+
+body.light-mode .planet-summary,
+body.light-mode .quiz-progress,
+body.light-mode .quiz-feedback,
+body.light-mode .filter-message {
+  color: #565656;
+}
+
+body.light-mode .filter-button {
+  color: #111111;
+  border-color: #888888;
+}
+
+body.light-mode .filter-button.active {
+  background-color: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+body.light-mode .planet-button {
+  background-color: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+body.light-mode .planet-button:hover {
+  background-color: transparent;
+  color: #111111;
+}
+
+body.light-mode .answer-button {
+  color: #111111;
+  border-color: #a8a8a8;
+}
+
+body.light-mode .answer-button:hover {
+  background-color: #e5e5e5;
+}
+
+body.light-mode footer {
+  color: #555555;
+  border-color: #cccccc;
+}
+
+body.light-mode footer a {
+  color: #111111;
+}
+
+
+/* ------------------------------
+   Tablet layout
+------------------------------ */
+
+@media (max-width: 1050px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+    justify-content: center;
+
+    padding-top: 4px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+
+    text-align: center;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .cards {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .comparison-controls {
+    grid-template-columns:
+      1fr
+      auto
+      1fr;
+  }
+
+  .compare-button {
+    grid-column: 1 / -1;
+  }
+
+  .comparison-results {
+    grid-template-columns:
+      minmax(0, 1fr)
+      55px
+      minmax(0, 1fr);
+
+    gap: 14px;
+  }
+
+  .comparison-card {
+    padding: 23px;
+  }
+
+  .comparison-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+
+/* ------------------------------
+   Mobile layout
+------------------------------ */
+
+@media (max-width: 700px) {
+  section {
+    padding: 80px 5%;
+  }
+
+  .site-header {
+    grid-template-columns:
+      1fr
+      auto
+      auto;
+
+    gap: 12px;
+
+    padding: 16px 5%;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 52px;
+    height: 42px;
+
+    padding: 0 12px;
+  }
+
+  .theme-button {
+    padding: 10px 13px;
+
+    font-size: 0.75rem;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    padding: 10px 5% 20px;
+
+    background-color: #080808;
+
+    border-bottom:
+      1px solid #292929;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 14px 0;
+
+    border-bottom:
+      1px solid #252525;
+  }
+
+  body.light-mode .main-nav {
+    background-color: #f4f4f1;
+    border-color: #cccccc;
+  }
+
+  body.light-mode .main-nav a {
+    border-color: #d2d2d2;
+  }
+
+  .hero {
+    min-height: auto;
+    gap: 45px;
+
+    padding-top: 90px;
+    padding-bottom: 80px;
+  }
+
+  .hero-text h1 {
+    font-size:
+      clamp(3rem, 14vw, 4.5rem);
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+
+  .hero-galaxy {
+    width: min(330px, 80vw);
+  }
+
+  .filter-buttons {
+    display: grid;
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .filter-button {
+    width: 100%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: auto;
+  }
+
+
+  /* Mobile comparison */
+
+  .comparison-panel {
+    padding: 22px;
+  }
+
+  .comparison-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .versus-badge {
+    margin: 0 auto;
+  }
+
+  .compare-button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .comparison-results {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-card {
+    padding: 24px;
+  }
+
+  .comparison-center {
+    flex-direction: row;
+  }
+
+  .comparison-center span {
+    writing-mode: initial;
+  }
+
+  .orbit-line {
+    width: 100px;
+    height: 1px;
+
+    background:
+      linear-gradient(
+        to right,
+        transparent,
+        #7e8fff,
+        transparent
+      );
+  }
+
+  .comparison-planet {
+    width: 110px;
+  }
+
+  .comparison-stat-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* Mobile quiz */
+
+  .answer-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-container {
+    padding: 28px 20px;
+  }
+
+  .quiz-progress {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+
+  /* Mobile modal and footer */
+
+  .planet-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    padding: 42px 22px 26px;
+  }
+
+  footer {
+    flex-direction: column;
+
+    text-align: center;
+  }
+}
+
+
+/* ------------------------------
+   Small phones
+------------------------------ */
+
+@media (max-width: 430px) {
+  .logo {
+    max-width: 125px;
+
+    font-size: 0.9rem;
+    line-height: 1.1;
+  }
+
+  .theme-button {
+    padding: 9px 10px;
+
+    font-size: 0.68rem;
+  }
+
+  .menu-button {
+    min-width: 45px;
+
+    font-size: 0.68rem;
+  }
+
+  .filter-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+  }
+
+  .circle {
+    width: 130px;
+  }
+
+  .comparison-panel {
+    padding: 18px;
+  }
+
+  .comparison-card {
+    padding: 20px;
+  }
+
+  .comparison-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-card h3 {
+    font-size: 2.4rem;
+  }
+
+  .comparison-planet {
+    width: 95px;
+  }
+}
+
+
+/* ------------------------------
+   Reduced-motion accessibility
+------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.01ms !important;
+  }
+}
